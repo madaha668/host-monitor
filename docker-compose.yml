@@ -1,0 +1,18 @@
+services:
+  lan-monitor:
+    build: .
+    container_name: lan-monitor
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./database:/app/database
+    restart: unless-stopped
+    network_mode: host  # Use host network to access LAN hosts
+    environment:
+      - TZ=America/Los_Angeles
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
